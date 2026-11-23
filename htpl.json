@@ -1,0 +1,6 @@
+{
+  "description": "Dotenv-based configuration helper for HTPL programs.",
+  "main": "gadget.htpl",
+  "name": "config",
+  "version": "0.1.0"
+}

@@ -1,0 +1,82 @@
+<htpl>
+  <!-- config — dotenv-based configuration helper (HTPL v1.0 Phase 12).
+       Self-contained: builtins only, no <import>.
+
+       NATIVE RUNS ONLY: load() is load_dotenv(), which reads a file
+       from the filesystem — and load_dotenv() refuses in the
+       WASM/browser runtime ("load_dotenv() is not supported in the
+       WASM runtime"). So this gadget works in `htpl run` and in tests,
+       not in the browser Playground. Values come from env() after
+       load(): load_dotenv() sets each key in the process environment
+       (relative to the MAIN program's directory, like read_file), and
+       get()/get_int()/get_bool()/require()/has() just read env().
+       Keys loaded by one load() stay set for the rest of the process,
+       so load each file once.
+
+       Public API:
+       - load(path) -> number
+           Loads a dotenv file, returns the number of DISTINCT keys
+           loaded (a duplicate key counts once; last value wins).
+           Missing file is a runtime error ("file not found: <path>").
+       - get(key, default) -> string (or the default, any type)
+           The value of key, or default when the key is not set. An
+           empty value counts as set.
+       - get_int(key, default) -> number
+           int() of the value, or default when the key is not set. A
+           non-numeric value is a runtime error from int().
+       - get_bool(key, default) -> bool
+           true for "true"/"1"/"yes"/"on" (case-insensitive), false for
+           "false"/"0"/"no"/"off", default when the key is not set, and
+           a catchable error naming the key and value otherwise.
+       - require(key) -> string
+           The value of key, or a catchable error
+           ("missing required config key: <key>") when it is not set.
+       - has(key) -> bool
+           True when the key is set (even to an empty value). -->
+  <func name="load" params="path" returns="number">
+    <return value="load_dotenv(path)" />
+  </func>
+
+  <func name="get" params="key, default">
+    <var name="v" value="env(key)" />
+    <if cond="v == null">
+      <return value="default" />
+    </if>
+    <return value="v" />
+  </func>
+
+  <func name="get_int" params="key, default" returns="number">
+    <var name="v" value="env(key)" />
+    <if cond="v == null">
+      <return value="default" />
+    </if>
+    <return value="int(v)" />
+  </func>
+
+  <func name="get_bool" params="key, default" returns="bool">
+    <var name="v" value="env(key)" />
+    <if cond="v == null">
+      <return value="default" />
+    </if>
+    <var name="low" value="lower(v)" />
+    <if cond="low == 'true' || low == '1' || low == 'yes' || low == 'on'">
+      <return value="true" />
+    </if>
+    <if cond="low == 'false' || low == '0' || low == 'no' || low == 'off'">
+      <return value="false" />
+    </if>
+    <throw message="'invalid boolean value for ' + key + ': ' + v" />
+  </func>
+
+  <func name="require" params="key" returns="string">
+    <var name="v" value="env(key)" />
+    <if cond="v == null">
+      <throw message="'missing required config key: ' + key" />
+    </if>
+    <return value="v" />
+  </func>
+
+  <func name="has" params="key" returns="bool">
+    <return value="env(key) != null" />
+  </func>
+</htpl>
