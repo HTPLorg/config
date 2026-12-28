@@ -2,13 +2,13 @@
 
 Dotenv-based configuration helper for HTPL programs.
 
-Official HTPL gadget. Version 0.1.0.
+Official HTPL gadget. Version 0.1.1.
 
 ## Install
 
 ```sh
 htpl pm install config
-htpl pm install config@0.1.0
+htpl pm install config@0.1.1
 ```
 
 ## Usage
@@ -28,11 +28,11 @@ htpl pm install config@0.1.0
 
 ## Notes from the source
 
-config — dotenv-based configuration helper (HTPL v1.0 Phase 12).
+config - dotenv-based configuration helper (HTPL v1.0 Phase 12).
       Self-contained: builtins only, no <import>.
 
       NATIVE RUNS ONLY: load() is load_dotenv(), which reads a file
-      from the filesystem — and load_dotenv() refuses in the
+      from the filesystem - and load_dotenv() refuses in the
       WASM/browser runtime ("load_dotenv() is not supported in the
       WASM runtime"). So this gadget works in `htpl run` and in tests,
       not in the browser Playground. Values come from env() after
@@ -65,4 +65,4 @@ config — dotenv-based configuration helper (HTPL v1.0 Phase 12).
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MITNC-1.0. See [LICENSE](LICENSE).
