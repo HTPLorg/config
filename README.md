@@ -28,7 +28,7 @@ htpl pm install config@0.1.1
 
 ## Notes from the source
 
-config - dotenv-based configuration helper (HTPL v1.0 Phase 12).
+config - dotenv-based configuration helper for HTPL programs.
       Self-contained: builtins only, no <import>.
 
       NATIVE RUNS ONLY: load() is load_dotenv(), which reads a file
